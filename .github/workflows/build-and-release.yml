@@ -1,0 +1,76 @@
+name: Build and Release Launcher
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            output_name: Launcher-Windows.exe
+            exec_path: bin/Release/net10.0/win-x64/publish/content manager RXCORP.exe
+          - os: ubuntu-latest
+            rid: linux-x64
+            output_name: Launcher-Linux
+            exec_path: bin/Release/net10.0/linux-x64/publish/content manager RXCORP
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore --source https://api.nuget.org/v3/index.json
+
+    - name: Publish Executable
+      shell: bash
+      run: |
+        dotnet publish -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true "content manager RXCORP.csproj"
+
+    - name: Rename Output
+      shell: bash
+      run: |
+        mv "${{ matrix.exec_path }}" "${{ matrix.output_name }}"
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ matrix.output_name }}
+        path: ${{ matrix.output_name }}
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - name: Download Windows Build
+      uses: actions/download-artifact@v4
+      with:
+        name: Launcher-Windows.exe
+
+    - name: Download Linux Build
+      uses: actions/download-artifact@v4
+      with:
+        name: Launcher-Linux
+
+    - name: Release on GitHub
+      uses: softprops/action-gh-release@v2
+      with:
+        files: |
+          Launcher-Windows.exe
+          Launcher-Linux
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
