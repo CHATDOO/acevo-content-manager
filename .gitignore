@@ -6,28 +6,21 @@
 *.user
 *.userosscache
 *.sln.docstates
+*.suo
 
 # Visual Studio / Rider cache files
 .vs/
 .idea/
 *.suo
-*.user
-*.userosscache
-*.sln.docstates
-*.suo
-*.ltx
-*.suo
-.vs/
 *.opendb
-*.db
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-*.suo
-*.suo
-*.sln.docstates
-*.suo
+*.db-journal
+
+# Backend exclusions
+node_modules/
+backend/node_modules/
+database.db
+backend/database.db
+backend/database.db-journal
 
 # OS files
 .DS_Store

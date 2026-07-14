@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console d'Administration RXCORP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --card-bg: #18181b;
+            --border-color: #27272a;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        h1 span {
+            color: var(--text-main);
+            font-weight: 400;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], textarea {
+            background-color: #0c0c0e;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0c0c0e;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Toggle Switch Styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #27272a;
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            outline: none;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button.success {
+            background-color: var(--success);
+        }
+
+        /* Users list table styling */
+        .table-container {
+            overflow-x: auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .table-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge.premium {
+            background-color: rgba(234, 179, 8, 0.15);
+            color: #eab308;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .badge.standard {
+            background-color: rgba(161, 161, 170, 0.15);
+            color: var(--text-muted);
+            border: 1px solid rgba(161, 161, 170, 0.3);
+        }
+
+        .badge.banned {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge.active {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>RXCORP <span>Backend Control Panel</span></h1>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">Pilotez votre Launcher et gérez les accès payants en direct.</p>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">
+            Statut API : <span style="color: var(--success); font-weight: bold;">EN LIGNE</span>
+        </div>
+    </header>
+
+    <div class="grid-layout">
+        <!-- SERVER / LAUNCHER CONFIG CARD -->
+        <div class="card">
+            <h2>Options Globales du Launcher</h2>
+            
+            <div class="toggle-group">
+                <label>Mode Maintenance (Bloque le launcher)</label>
+                <label class="switch">
+                    <input type="checkbox" id="maintenanceToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label>Autoriser l'installation des Mods</label>
+                <label class="switch">
+                    <input type="checkbox" id="modsToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label>Autoriser le Mode VR</label>
+                <label class="switch">
+                    <input type="checkbox" id="vrToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="bannerMessage">Message d'annonce (Bannière)</label>
+                <textarea id="bannerMessage" rows="3" placeholder="Entrez un message d'actualité..."></textarea>
+            </div>
+
+            <button onclick="saveGlobalConfig()" class="success">Enregistrer les Options</button>
+        </div>
+
+        <!-- MANAGE USERS / PREMIUM LICENSES -->
+        <div class="card">
+            <h2>Gérer un Utilisateur (Premium & Bannissements)</h2>
+            
+            <div class="form-group">
+                <label for="userId">Steam ID 64 ou HWID</label>
+                <input type="text" id="userId" placeholder="Ex: 76561198000000000">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur (Mémo)</label>
+                <input type="text" id="username" placeholder="Ex: Jean Dupont">
+            </div>
+
+            <div class="toggle-group">
+                <label>Accorder le statut PREMIUM (Options payantes)</label>
+                <label class="switch">
+                    <input type="checkbox" id="premiumToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label>Bannir cet utilisateur du Launcher</label>
+                <label class="switch">
+                    <input type="checkbox" id="banToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <button onclick="saveUserLicense()">Enregistrer / Modifier le Pilote</button>
+        </div>
+    </div>
+
+    <!-- REGISTERED USERS LIST -->
+    <div class="table-container">
+        <div class="table-header">
+            <h2>Liste des Pilotes et Licences</h2>
+            <button onclick="fetchUsers()" style="padding: 6px 12px; font-size: 12px; background-color: #27272a;">Actualiser</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Steam ID</th>
+                    <th>Nom d'utilisateur</th>
+                    <th>Licence</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                <!-- Dynamically filled -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const API_BASE = ''; // Same host
+
+    // Fetch config on load
+    async function fetchConfig() {
+        try {
+            const res = await fetch(`${API_BASE}/api/admin/config`);
+            const data = await res.json();
+            
+            document.getElementById('maintenanceToggle').checked = data.maintenance === 1;
+            document.getElementById('modsToggle').checked = data.allow_mod_install === 1;
+            document.getElementById('vrToggle').checked = data.allow_vr_mode === 1;
+            document.getElementById('bannerMessage').value = data.banner_message;
+        } catch (err) {
+            console.error('Erreur config:', err);
+        }
+    }
+
+    // Save global config
+    async function saveGlobalConfig() {
+        const body = {
+            maintenance: document.getElementById('maintenanceToggle').checked,
+            allow_mod_install: document.getElementById('modsToggle').checked,
+            allow_vr_mode: document.getElementById('vrToggle').checked,
+            banner_message: document.getElementById('bannerMessage').value
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/api/admin/config`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert(data.message);
+            }
+        } catch (err) {
+            alert('Erreur lors de la sauvegarde');
+        }
+    }
+
+    // Fetch user list
+    async function fetchUsers() {
+        try {
+            const res = await fetch(`${API_BASE}/api/admin/users`);
+            const users = await res.json();
+            
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                
+                const licenseBadge = user.is_premium === 1 
+                    ? '<span class="badge premium">★ Premium</span>' 
+                    : '<span class="badge standard">Standard</span>';
+                    
+                const statusBadge = user.is_banned === 1 
+                    ? '<span class="badge banned">Banni</span>' 
+                    : '<span class="badge active">Actif</span>';
+
+                tr.innerHTML = `
+                    <td style="font-family: monospace;">${user.steam_id}</td>
+                    <td>${user.username}</td>
+                    <td>${licenseBadge}</td>
+                    <td>${statusBadge}</td>
+                `;
+
+                // Add double-click to load into form for quick editing
+                tr.style.cursor = 'pointer';
+                tr.addEventListener('dblclick', () => {
+                    document.getElementById('userId').value = user.steam_id;
+                    document.getElementById('username').value = user.username;
+                    document.getElementById('premiumToggle').checked = user.is_premium === 1;
+                    document.getElementById('banToggle').checked = user.is_banned === 1;
+                });
+
+                tbody.appendChild(tr);
+            });
+        } catch (err) {
+            console.error('Erreur pilotes:', err);
+        }
+    }
+
+    // Save/Edit user license
+    async function saveUserLicense() {
+        const steam_id = document.getElementById('userId').value.trim();
+        const username = document.getElementById('username').value.trim();
+        
+        if (!steam_id) {
+            alert('Veuillez entrer un Steam ID.');
+            return;
+        }
+
+        const body = {
+            steam_id,
+            username,
+            is_premium: document.getElementById('premiumToggle').checked,
+            is_banned: document.getElementById('banToggle').checked
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/api/admin/users`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert(data.message);
+                fetchUsers();
+                // Clear fields
+                document.getElementById('userId').value = '';
+                document.getElementById('username').value = '';
+                document.getElementById('premiumToggle').checked = false;
+                document.getElementById('banToggle').checked = false;
+            }
+        } catch (err) {
+            alert('Erreur lors de l\'enregistrement du pilote');
+        }
+    }
+
+    // Init
+    window.onload = () => {
+        fetchConfig();
+        fetchUsers();
+    };
+</script>
+</body>
+</html>
