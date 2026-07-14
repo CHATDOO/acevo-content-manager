@@ -2,8 +2,153 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="550"
+        Width="850" Height="550"
+        WindowStartupLocation="CenterScreen"
         x:Class="content_manager_RXCORP.MainWindow"
-        Title="content_manager_RXCORP">
-    Welcome to Avalonia!
+        Title="RXCORP Content Manager - Assetto Corsa EVO"
+        Background="#0F0F12"
+        Foreground="#E4E4E7">
+
+    <Grid ColumnDefinitions="220,*">
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="#18181C" BorderBrush="#2D2D34" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="15,20,15,20">
+                
+                <!-- Logo & Title -->
+                <StackPanel Grid.Row="0" Spacing="5" Margin="0,0,0,25">
+                    <TextBlock Text="RXCORP" FontSize="22" FontWeight="SemiBold" Foreground="#3B82F6" LetterSpacing="1" />
+                    <TextBlock Text="CONTENT MANAGER" FontSize="11" Foreground="#71717A" FontWeight="Bold" LetterSpacing="2" />
+                    <Border Height="1" Background="#2D2D34" Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <!-- Navigation Menu -->
+                <StackPanel Grid.Row="1" Spacing="10">
+                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#2563EB" CornerRadius="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="🎮" />
+                            <TextBlock Text="Launcher et Serveur" FontWeight="Medium" Foreground="White" />
+                        </StackPanel>
+                    </Button>
+                    
+                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="Transparent" BorderBrush="Transparent" CornerRadius="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="📂" />
+                            <TextBlock Text="Gestionnaire de Mods" FontWeight="Medium" Foreground="#A1A1AA" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="Transparent" BorderBrush="Transparent" CornerRadius="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="⚙️" />
+                            <TextBlock Text="Paramètres du Jeu" FontWeight="Medium" Foreground="#A1A1AA" />
+                        </StackPanel>
+                    </Button>
+
+                    <Border Height="1" Background="#2D2D34" Margin="0,5"/>
+
+                    <!-- Locked Premium Feature -->
+                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#1E1611" BorderBrush="#EAB308" BorderThickness="1" CornerRadius="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="🔒" Foreground="#EAB308" />
+                            <TextBlock Text="Télémétrie Pro (Premium)" FontWeight="Medium" Foreground="#EAB308" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Footer / Status -->
+                <StackPanel Grid.Row="2" Spacing="5">
+                    <Border Height="1" Background="#2D2D34" Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="8" Height="8" Fill="#10B981" VerticalAlignment="Center" />
+                        <TextBlock Text="Backend Connecté" FontSize="11" Foreground="#A1A1AA" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="Version Client: 1.0.0" FontSize="10" Foreground="#71717A" />
+                </StackPanel>
+                
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT AREA -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="30,25,30,25">
+            
+            <!-- Header Status -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,25">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Assetto Corsa EVO Dedicated Server" FontSize="20" FontWeight="SemiBold" Foreground="White" />
+                    <TextBlock Text="Configurez et lancez votre serveur dédié en toute simplicité" FontSize="12" Foreground="#71717A" />
+                </StackPanel>
+                <Border Grid.Column="1" Background="#1E293B" CornerRadius="20" Padding="15,6">
+                    <TextBlock Text="Statut : Hors ligne" FontSize="12" Foreground="#38BDF8" FontWeight="Medium" VerticalAlignment="Center" />
+                </Border>
+            </Grid>
+
+            <!-- Configuration Card -->
+            <ScrollViewer Grid.Row="1">
+                <StackPanel Spacing="20">
+                    
+                    <!-- Basic Server Settings -->
+                    <Border Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="20">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="Configuration Générale du Serveur" FontSize="14" FontWeight="SemiBold" Foreground="#3B82F6" />
+                            
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" Margin="0,5,0,0">
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
+                                    <TextBlock Text="Nom du Serveur" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Text="RXCORP AC EVO Community Server" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="5">
+                                    <TextBlock Text="Mot de passe (Optionnel)" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox PasswordChar="*" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*,*" Margin="0,5,0,0">
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
+                                    <TextBlock Text="Port UDP/TCP (Jeu)" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Text="9700" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="10,0,10,0" Spacing="5">
+                                    <TextBlock Text="Port HTTP (API)" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Text="8081" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="10,0,0,0" Spacing="5">
+                                    <TextBlock Text="Capacité Max (Pilotes)" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Text="24" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Race Track Selection -->
+                    <Border Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="20">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="Paramètres de Course" FontSize="14" FontWeight="SemiBold" Foreground="#3B82F6" />
+                            
+                            <Grid ColumnDefinitions="*,*">
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
+                                    <TextBlock Text="Circuit Actuel" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Text="Imola - Autodromo Enzo e Dino Ferrari" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" IsReadOnly="True" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="5">
+                                    <TextBlock Text="Conditions Météo" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Text="Ensoleillé (22°C)" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" IsReadOnly="True" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Actions Panel -->
+                    <Grid ColumnDefinitions="*,*,*" Margin="0,10,0,0">
+                        <Button Grid.Column="0" Content="Lancer le Serveur" Background="#10B981" Foreground="White" FontWeight="Bold" Padding="15,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="6" Margin="0,0,10,0" />
+                        <Button Grid.Column="1" Content="Vérifier Mise à Jour" Background="#27272A" Foreground="White" Padding="15,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="6" Margin="10,0,10,0" />
+                        <Button Grid.Column="2" Content="Sauvegarder Config" Background="#1D4ED8" Foreground="White" Padding="15,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="6" Margin="10,0,0,0" />
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+            
+        </Grid>
+    </Grid>
+
 </Window>
