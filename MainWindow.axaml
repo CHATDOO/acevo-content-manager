@@ -25,13 +25,20 @@
 
                 <!-- Navigation Menu -->
                 <StackPanel Grid.Row="1" Spacing="10">
-                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#2563EB" CornerRadius="6">
+                    <Button Name="TabServersBtn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#2563EB" CornerRadius="6">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Text="🎮" />
                             <TextBlock Text="Lobby et Serveurs" FontWeight="Medium" Foreground="White" />
                         </StackPanel>
                     </Button>
                     
+                    <Button Name="TabDirectLaunchBtn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#1E1611" BorderBrush="#EAB308" BorderThickness="1" CornerRadius="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="⚡" Foreground="#EAB308" />
+                            <TextBlock Text="Course Directe (Premium)" FontWeight="Medium" Foreground="#EAB308" />
+                        </StackPanel>
+                    </Button>
+
                     <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="Transparent" BorderBrush="Transparent" CornerRadius="6">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Text="📂" />
@@ -43,16 +50,6 @@
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Text="⚙️" />
                             <TextBlock Text="Paramètres du Jeu" FontWeight="Medium" Foreground="#A1A1AA" />
-                        </StackPanel>
-                    </Button>
-
-                    <Border Height="1" Background="#2D2D34" Margin="0,5"/>
-
-                    <!-- Locked Premium Feature -->
-                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#1E1611" BorderBrush="#EAB308" BorderThickness="1" CornerRadius="6">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Text="🔒" Foreground="#EAB308" />
-                            <TextBlock Text="Télémétrie Pro (Premium)" FontWeight="Medium" Foreground="#EAB308" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -71,71 +68,123 @@
         </Border>
 
         <!-- MAIN CONTENT AREA -->
-        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="30,25,30,25">
+        <Grid Grid.Column="1" Margin="30,25,30,25">
             
-            <!-- Header Status -->
-            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="Liste des Serveurs Assetto Corsa EVO" FontSize="20" FontWeight="SemiBold" Foreground="White" />
-                    <TextBlock Text="Sélectionnez un serveur RXCORP pour le rejoindre instantanément" FontSize="12" Foreground="#71717A" />
-                </StackPanel>
-                <Button Grid.Column="1" Name="RefreshBtn" Content="Actualiser 🔄" Background="#27272A" Padding="12,8" CornerRadius="6" VerticalAlignment="Center" />
+            <!-- TAB 1: SERVERS LOBBY -->
+            <Grid Name="ServersTabGrid" RowDefinitions="Auto,*,Auto" IsVisible="True">
+                <!-- Header Status -->
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Liste des Serveurs Assetto Corsa EVO" FontSize="20" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock Text="Sélectionnez un serveur RXCORP pour le rejoindre instantanément" FontSize="12" Foreground="#71717A" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Name="RefreshBtn" Content="Actualiser 🔄" Background="#27272A" Padding="12,8" CornerRadius="6" VerticalAlignment="Center" />
+                </Grid>
+
+                <!-- Server Browser ListBox -->
+                <Border Grid.Row="1" Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="10">
+                    <ListBox Name="ServersListBox" Background="Transparent" BorderThickness="0" SelectionMode="Single">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#2D2D34" BorderThickness="0,0,0,1" Padding="10,15" Background="Transparent">
+                                    <Grid ColumnDefinitions="*,220,100,100">
+                                        
+                                        <!-- Name and Connection IP -->
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock Text="{Binding name}" FontWeight="SemiBold" FontSize="14" Foreground="White" />
+                                            <TextBlock Text="{Binding ip}" FontSize="11" Foreground="#71717A" FontFamily="monospace" />
+                                        </StackPanel>
+
+                                        <!-- Track / Map -->
+                                        <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                            <TextBlock Text="📍 Circuit" FontSize="10" Foreground="#71717A" FontWeight="Medium" />
+                                            <TextBlock Text="{Binding track}" FontSize="12" Foreground="#E4E4E7" />
+                                        </StackPanel>
+
+                                        <!-- Players Count -->
+                                        <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                                            <TextBlock Text="👥 Pilotes" FontSize="10" Foreground="#71717A" FontWeight="Medium" />
+                                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                                <TextBlock Text="{Binding players}" FontWeight="Bold" Foreground="#3B82F6" />
+                                                <TextBlock Text="/" Foreground="#71717A" />
+                                                <TextBlock Text="{Binding max_players}" Foreground="#A1A1AA" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <!-- Join Button -->
+                                        <Button Grid.Column="3" Content="Rejoindre" Background="#10B981" Foreground="White" 
+                                                FontWeight="Bold" FontSize="12" Padding="10,8" CornerRadius="6" 
+                                                VerticalAlignment="Center" HorizontalAlignment="Right"
+                                                Click="JoinServer_Click" Tag="{Binding name}" />
+                                        
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+
+                <!-- Bottom Alert Banner (Copied Notification) -->
+                <Border Grid.Row="2" Name="NotificationBanner" Background="#172554" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,15,0,0" IsVisible="False">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="📋" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Text="Nom du serveur copié dans le presse-papiers !" FontWeight="SemiBold" Foreground="White" FontSize="13" />
+                            <TextBlock Text="Assetto Corsa EVO se lance. Collez simplement (Ctrl+V) dans la recherche du jeu pour vous connecter !" Foreground="#93C5FD" FontSize="11" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
             </Grid>
 
-            <!-- Server Browser ListBox -->
-            <Border Grid.Row="1" Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="10">
-                <ListBox Name="ServersListBox" Background="Transparent" BorderThickness="0" SelectionMode="Single">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border BorderBrush="#2D2D34" BorderThickness="0,0,0,1" Padding="10,15" Background="Transparent">
-                                <Grid ColumnDefinitions="*,220,100,100">
-                                    
-                                    <!-- Name and Connection IP -->
-                                    <StackPanel Grid.Column="0" Spacing="4">
-                                        <TextBlock Text="{Binding name}" FontWeight="SemiBold" FontSize="14" Foreground="White" />
-                                        <TextBlock Text="{Binding ip}" FontSize="11" Foreground="#71717A" FontFamily="monospace" />
-                                    </StackPanel>
-
-                                    <!-- Track / Map -->
-                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock Text="📍 Circuit" FontSize="10" Foreground="#71717A" FontWeight="Medium" />
-                                        <TextBlock Text="{Binding track}" FontSize="12" Foreground="#E4E4E7" />
-                                    </StackPanel>
-
-                                    <!-- Players Count -->
-                                    <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock Text="👥 Pilotes" FontSize="10" Foreground="#71717A" FontWeight="Medium" />
-                                        <StackPanel Orientation="Horizontal" Spacing="2">
-                                            <TextBlock Text="{Binding players}" FontWeight="Bold" Foreground="#3B82F6" />
-                                            <TextBlock Text="/" Foreground="#71717A" />
-                                            <TextBlock Text="{Binding max_players}" Foreground="#A1A1AA" />
-                                        </StackPanel>
-                                    </StackPanel>
-
-                                    <!-- Join Button -->
-                                    <Button Grid.Column="3" Content="Rejoindre" Background="#10B981" Foreground="White" 
-                                            FontWeight="Bold" FontSize="12" Padding="10,8" CornerRadius="6" 
-                                            VerticalAlignment="Center" HorizontalAlignment="Right"
-                                            Click="JoinServer_Click" Tag="{Binding name}" />
-                                    
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </Border>
-
-            <!-- Bottom Alert Banner (Copied Notification) -->
-            <Border Grid.Row="2" Name="NotificationBanner" Background="#172554" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,15,0,0" IsVisible="False">
-                <Grid ColumnDefinitions="Auto,*">
-                    <TextBlock Grid.Column="0" Text="📋" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center" />
-                    <StackPanel Grid.Column="1" Spacing="2">
-                        <TextBlock Text="Nom du serveur copié dans le presse-papiers !" FontWeight="SemiBold" Foreground="White" FontSize="13" />
-                        <TextBlock Text="Assetto Corsa EVO se lance. Collez simplement (Ctrl+V) dans la recherche du jeu pour vous connecter !" Foreground="#93C5FD" FontSize="11" />
+            <!-- TAB 2: DIRECT LAUNCH PREMIUM -->
+            <Grid Name="DirectLaunchTabGrid" RowDefinitions="Auto,*" IsVisible="False">
+                <Grid Grid.Row="0" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="⚡ Lancement Direct en Course (Premium)" FontSize="20" FontWeight="SemiBold" Foreground="#EAB308" />
+                        <TextBlock Text="Configurez votre course solo ici et lancez-la directement sans passer par les menus du jeu" FontSize="12" Foreground="#71717A" />
                     </StackPanel>
                 </Grid>
-            </Border>
-            
+
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel Spacing="20">
+                        
+                        <!-- Track Selection -->
+                        <Border Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="1. Choix du Circuit" FontSize="14" FontWeight="SemiBold" Foreground="#3B82F6" />
+                                <Grid ColumnDefinitions="*,*">
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
+                                        <TextBlock Text="Nom du Circuit (ex: Nurburgring, Imola)" FontSize="11" Foreground="#A1A1AA" />
+                                        <TextBox Name="TrackInput" Text="Nurburgring" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="5">
+                                        <TextBlock Text="Layout / Variante (ex: Touristenfahrten)" FontSize="11" Foreground="#A1A1AA" />
+                                        <TextBox Name="LayoutInput" Text="Touristenfahrten" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Car Selection -->
+                        <Border Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="2. Choix du Véhicule" FontSize="14" FontWeight="SemiBold" Foreground="#3B82F6" />
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Preset de la Voiture (ex: preset_f488ce_mech_1)" FontSize="11" Foreground="#A1A1AA" />
+                                    <TextBox Name="CarInput" Text="preset_f488ce_mech_1" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Action Launch Button -->
+                        <Button Name="LaunchDirectBtn" Content="🚀 LANCER LA COURSE DIRECTE" Background="#EAB308" Foreground="Black" 
+                                FontWeight="Bold" FontSize="14" Padding="20,15" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" 
+                                CornerRadius="6" Click="LaunchDirect_Click" />
+                        
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
         </Grid>
     </Grid>
 
