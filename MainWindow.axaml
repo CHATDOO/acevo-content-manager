@@ -8,7 +8,8 @@
         x:Class="content_manager_RXCORP.MainWindow"
         Title="RXCORP Content Manager - Assetto Corsa EVO"
         Background="#0F0F12"
-        Foreground="#E4E4E7">
+        Foreground="#E4E4E7"
+        x:CompileBindings="False">
 
     <Grid ColumnDefinitions="220,*">
         <!-- SIDEBAR -->
@@ -27,7 +28,7 @@
                     <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10" Background="#2563EB" CornerRadius="6">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock Text="🎮" />
-                            <TextBlock Text="Launcher et Serveur" FontWeight="Medium" Foreground="White" />
+                            <TextBlock Text="Lobby et Serveurs" FontWeight="Medium" Foreground="White" />
                         </StackPanel>
                     </Button>
                     
@@ -61,7 +62,7 @@
                     <Border Height="1" Background="#2D2D34" Margin="0,0,0,10"/>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Ellipse Width="8" Height="8" Fill="#10B981" VerticalAlignment="Center" />
-                        <TextBlock Text="Backend Connecté" FontSize="11" Foreground="#A1A1AA" VerticalAlignment="Center" />
+                        <TextBlock Text="API Connectée" FontSize="11" Foreground="#A1A1AA" VerticalAlignment="Center" />
                     </StackPanel>
                     <TextBlock Text="Version Client: 1.0.0" FontSize="10" Foreground="#71717A" />
                 </StackPanel>
@@ -70,83 +71,70 @@
         </Border>
 
         <!-- MAIN CONTENT AREA -->
-        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="30,25,30,25">
+        <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="30,25,30,25">
             
             <!-- Header Status -->
-            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,25">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="Assetto Corsa EVO Dedicated Server" FontSize="20" FontWeight="SemiBold" Foreground="White" />
-                    <TextBlock Text="Configurez et lancez votre serveur dédié en toute simplicité" FontSize="12" Foreground="#71717A" />
+                    <TextBlock Text="Liste des Serveurs Assetto Corsa EVO" FontSize="20" FontWeight="SemiBold" Foreground="White" />
+                    <TextBlock Text="Sélectionnez un serveur RXCORP pour le rejoindre instantanément" FontSize="12" Foreground="#71717A" />
                 </StackPanel>
-                <Border Grid.Column="1" Background="#1E293B" CornerRadius="20" Padding="15,6">
-                    <TextBlock Text="Statut : Hors ligne" FontSize="12" Foreground="#38BDF8" FontWeight="Medium" VerticalAlignment="Center" />
-                </Border>
+                <Button Grid.Column="1" Name="RefreshBtn" Content="Actualiser 🔄" Background="#27272A" Padding="12,8" CornerRadius="6" VerticalAlignment="Center" />
             </Grid>
 
-            <!-- Configuration Card -->
-            <ScrollViewer Grid.Row="1">
-                <StackPanel Spacing="20">
-                    
-                    <!-- Basic Server Settings -->
-                    <Border Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="20">
-                        <StackPanel Spacing="15">
-                            <TextBlock Text="Configuration Générale du Serveur" FontSize="14" FontWeight="SemiBold" Foreground="#3B82F6" />
-                            
-                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" Margin="0,5,0,0">
-                                <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
-                                    <TextBlock Text="Nom du Serveur" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox Text="RXCORP AC EVO Community Server" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="5">
-                                    <TextBlock Text="Mot de passe (Optionnel)" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox PasswordChar="*" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
-                                </StackPanel>
-                            </Grid>
+            <!-- Server Browser ListBox -->
+            <Border Grid.Row="1" Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="10">
+                <ListBox Name="ServersListBox" Background="Transparent" BorderThickness="0" SelectionMode="Single">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#2D2D34" BorderThickness="0,0,0,1" Padding="10,15" Background="Transparent">
+                                <Grid ColumnDefinitions="*,220,100,100">
+                                    
+                                    <!-- Name and Connection IP -->
+                                    <StackPanel Grid.Column="0" Spacing="4">
+                                        <TextBlock Text="{Binding name}" FontWeight="SemiBold" FontSize="14" Foreground="White" />
+                                        <TextBlock Text="{Binding ip}" FontSize="11" Foreground="#71717A" FontFamily="monospace" />
+                                    </StackPanel>
 
-                            <Grid ColumnDefinitions="*,*,*" Margin="0,5,0,0">
-                                <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
-                                    <TextBlock Text="Port UDP/TCP (Jeu)" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox Text="9700" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Margin="10,0,10,0" Spacing="5">
-                                    <TextBlock Text="Port HTTP (API)" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox Text="8081" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="2" Margin="10,0,0,0" Spacing="5">
-                                    <TextBlock Text="Capacité Max (Pilotes)" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox Text="24" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" />
-                                </StackPanel>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
+                                    <!-- Track / Map -->
+                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                        <TextBlock Text="📍 Circuit" FontSize="10" Foreground="#71717A" FontWeight="Medium" />
+                                        <TextBlock Text="{Binding track}" FontSize="12" Foreground="#E4E4E7" />
+                                    </StackPanel>
 
-                    <!-- Race Track Selection -->
-                    <Border Background="#18181C" BorderBrush="#2D2D34" BorderThickness="1" CornerRadius="8" Padding="20">
-                        <StackPanel Spacing="15">
-                            <TextBlock Text="Paramètres de Course" FontSize="14" FontWeight="SemiBold" Foreground="#3B82F6" />
-                            
-                            <Grid ColumnDefinitions="*,*">
-                                <StackPanel Grid.Column="0" Margin="0,0,10,0" Spacing="5">
-                                    <TextBlock Text="Circuit Actuel" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox Text="Imola - Autodromo Enzo e Dino Ferrari" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" IsReadOnly="True" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Margin="10,0,0,0" Spacing="5">
-                                    <TextBlock Text="Conditions Météo" FontSize="11" Foreground="#A1A1AA" />
-                                    <TextBox Text="Ensoleillé (22°C)" Background="#0F0F12" BorderBrush="#2D2D34" CornerRadius="4" Padding="10,6" IsReadOnly="True" />
-                                </StackPanel>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
+                                    <!-- Players Count -->
+                                    <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                                        <TextBlock Text="👥 Pilotes" FontSize="10" Foreground="#71717A" FontWeight="Medium" />
+                                        <StackPanel Orientation="Horizontal" Spacing="2">
+                                            <TextBlock Text="{Binding players}" FontWeight="Bold" Foreground="#3B82F6" />
+                                            <TextBlock Text="/" Foreground="#71717A" />
+                                            <TextBlock Text="{Binding max_players}" Foreground="#A1A1AA" />
+                                        </StackPanel>
+                                    </StackPanel>
 
-                    <!-- Actions Panel -->
-                    <Grid ColumnDefinitions="*,*,*" Margin="0,10,0,0">
-                        <Button Grid.Column="0" Content="Lancer le Serveur" Background="#10B981" Foreground="White" FontWeight="Bold" Padding="15,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="6" Margin="0,0,10,0" />
-                        <Button Grid.Column="1" Content="Vérifier Mise à Jour" Background="#27272A" Foreground="White" Padding="15,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="6" Margin="10,0,10,0" />
-                        <Button Grid.Column="2" Content="Sauvegarder Config" Background="#1D4ED8" Foreground="White" Padding="15,12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="6" Margin="10,0,0,0" />
-                    </Grid>
+                                    <!-- Join Button -->
+                                    <Button Grid.Column="3" Content="Rejoindre" Background="#10B981" Foreground="White" 
+                                            FontWeight="Bold" FontSize="12" Padding="10,8" CornerRadius="6" 
+                                            VerticalAlignment="Center" HorizontalAlignment="Right"
+                                            Click="JoinServer_Click" Tag="{Binding name}" />
+                                    
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
 
-                </StackPanel>
-            </ScrollViewer>
+            <!-- Bottom Alert Banner (Copied Notification) -->
+            <Border Grid.Row="2" Name="NotificationBanner" Background="#172554" BorderBrush="#1D4ED8" BorderThickness="1" CornerRadius="6" Padding="15,12" Margin="0,15,0,0" IsVisible="False">
+                <Grid ColumnDefinitions="Auto,*">
+                    <TextBlock Grid.Column="0" Text="📋" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock Text="Nom du serveur copié dans le presse-papiers !" FontWeight="SemiBold" Foreground="White" FontSize="13" />
+                        <TextBlock Text="Assetto Corsa EVO se lance. Collez simplement (Ctrl+V) dans la recherche du jeu pour vous connecter !" Foreground="#93C5FD" FontSize="11" />
+                    </StackPanel>
+                </Grid>
+            </Border>
             
         </Grid>
     </Grid>

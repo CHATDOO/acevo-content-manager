@@ -36,12 +36,31 @@ async function initDb() {
             is_premium INTEGER DEFAULT 0,
             is_banned INTEGER DEFAULT 0
         );
+
+        CREATE TABLE IF NOT EXISTS servers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ip TEXT,
+            port INTEGER,
+            name TEXT,
+            track TEXT,
+            players INTEGER DEFAULT 0,
+            max_players INTEGER DEFAULT 24,
+            status TEXT DEFAULT 'En ligne'
+        );
     `);
 
     // Seed default config if empty
     const configExists = await db.get('SELECT * FROM config WHERE id = 1');
     if (!configExists) {
         await db.run('INSERT INTO config (id, maintenance, banner_message, allow_mod_install, allow_vr_mode) VALUES (1, 0, "Bienvenue sur RXCORP !", 1, 1)');
+    }
+
+    // Seed some mock servers if empty
+    const serversCount = await db.get('SELECT COUNT(*) as count FROM servers');
+    if (serversCount.count === 0) {
+        await db.run('INSERT INTO servers (ip, port, name, track, players, max_players) VALUES ("127.0.0.1", 9700, "RXCORP [FR] - Recrutement Championnat Saison 2", "Imola GP", 12, 24)');
+        await db.run('INSERT INTO servers (ip, port, name, track, players, max_players) VALUES ("192.168.1.50", 9710, "RXCORP [TRACKDAY] - Nürburgring Nordschleife - Chill", "Nürburgring Nordschleife", 6, 32)');
+        await db.run('INSERT INTO servers (ip, port, name, track, players, max_players) VALUES ("8.8.8.8", 9720, "RXCORP [GT3] - Spa-Francorchamps - 20min Race", "Spa-Francorchamps", 22, 24)');
     }
 }
 
@@ -67,7 +86,6 @@ app.get('/api/client/config', async (req, res) => {
                 userStatus.is_premium = user.is_premium === 1;
                 userStatus.is_banned = user.is_banned === 1;
             } else {
-                // Auto-register new users as standard
                 await db.run('INSERT INTO users (steam_id, username, is_premium, is_banned) VALUES (?, ?, 0, 0)', [steamId, `Joueur_${steamId.substring(0, 5)}`]);
             }
         }
@@ -89,6 +107,16 @@ app.get('/api/client/config', async (req, res) => {
                 is_premium_unlocked: userStatus.is_premium
             }
         });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Get public server list for the launcher
+app.get('/api/client/servers', async (req, res) => {
+    try {
+        const servers = await db.all('SELECT * FROM servers');
+        res.json(servers);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -156,6 +184,20 @@ app.post('/api/admin/users', async (req, res) => {
             is_banned ? 1 : 0
         ]);
         res.json({ success: true, message: 'Utilisateur mis à jour !' });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Add a game server
+app.post('/api/admin/servers', async (req, res) => {
+    try {
+        const { ip, port, name, track, players, max_players } = req.body;
+        await db.run(`
+            INSERT INTO servers (ip, port, name, track, players, max_players)
+            VALUES (?, ?, ?, ?, ?, ?)
+        `, [ip, port, name, track, players || 0, max_players || 24]);
+        res.json({ success: true, message: 'Serveur ajouté !' });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
